@@ -83,4 +83,52 @@ class Services
         $filePath = __DIR__ . '/../' . $imagePath;
         return is_file($filePath) && unlink($filePath);
     }
+
+    public function registerUser(array $data): array
+    {
+        $name = trim((string) ($data['name'] ?? ''));
+        $email = trim((string) ($data['email'] ?? ''));
+        $password = trim((string) ($data['password'] ?? ''));
+        $confirmationPass = trim((string) ($data['confirmationPass'] ?? ''));
+
+        try {
+            $pdo = Database::connect();
+            $stmt = $pdo->prepare('SELECT 1 FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $emailExists = $stmt->fetchColumn() !== false;
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            $errors[] = ERROR_MSG_GET_DATA;
+        }
+
+
+        $errors = [];
+
+        if ($name === '' || mb_strlen($name) > 35) {
+            $errors[] = ERROR_MSG_REGISTER_NAME;
+        }
+
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = ERROR_MSG_REGISTER_EMAIL;
+        }
+
+        if (mb_strlen($password) < 9 || mb_strlen($password) > 72) {
+            $errors[] = ERROR_MSG_REGISTER_PASSWORD;
+        }
+
+        if ($password !== $confirmationPass) {
+            $errors[] = ERROR_MSG_REGISTER_PASSWORD_MATCH;
+        }
+
+        if ($emailExists) {
+            $errors[] = ERROR_MSG_REGISTER_EMAIL_EXITS;
+        }
+
+        return [
+            'name' => $name,
+            'email' => $email,
+            'password' => $password,
+            'errors' => $errors
+        ];
+    }
 }

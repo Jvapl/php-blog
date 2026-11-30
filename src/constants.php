@@ -11,3 +11,9 @@ const ERROR_MSG_UPLOAD_IMG = 'Could not save the uploaded image';
 const ERROR_MSG_SAVING_POST = 'Something went wrong while saving post';
 const ERROR_MSG_GET_DATA = "Couldn't get data from database";
 const ERROR_MSG_GET_ID = "Couldn't get id fron index.php";
+
+const ERROR_MSG_REGISTER_NAME = "Name is missing or too much characters";
+const ERROR_MSG_REGISTER_EMAIL = "Email is missing or not a valid email";
+const ERROR_MSG_REGISTER_PASSWORD = "Password missing or not a valid passord";
+const ERROR_MSG_REGISTER_PASSWORD_MATCH = "Password confirmation error";
+const ERROR_MSG_REGISTER_EMAIL_EXITS = "This email is already in use";

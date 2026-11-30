@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':password' => $hashPassword,
             ]);
 
-            header('Location: index.php');
+            header('Location: loginPage.php');
             exit;
         } catch (Exception $e) {
             error_log($e->getMessage());
@@ -75,10 +75,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <form method="POST" class="form-box small-form">
             <label for="name">Username</label>
-            <input id="name" name="name" maxlength="35" type="text" placeholder="Your name">
+            <input id="name" name="name" maxlength="35" type="text" placeholder="Your name" value="<?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?>">
 
             <label for="email">Email address</label>
-            <input id="email" name="email" type="email" placeholder="example@email.com">
+            <input id="email" name="email" type="email" placeholder="example@email.com" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>">
 
             <label for="password">Password</label>
             <input id="password" name="password" type="password" placeholder="Your password">

@@ -50,7 +50,7 @@ if ($post === false) {
             <div class="article-text">
                 <p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p>
             </div>
-            <a class="ButtonClass" href="editionPage.php?id=<?= htmlspecialchars($post['image'], ENT_QUOTES, 'UTF-8') ?>">Edit this post</a>
+            <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
         </article>
     </main>
 

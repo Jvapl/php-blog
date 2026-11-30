@@ -1,3 +1,46 @@
+<?php
+require_once __DIR__ . '/database/Database.php';
+require_once __DIR__ . '/../public/Classes/services.php';
+require_once __DIR__ . '/constants.php';
+
+$errors = [];
+$helpers = new Services();
+$name = '';
+$email = '';
+$password = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $formData = $helpers->registerUser($_POST);
+    $name = $formData['name'];
+    $email = $formData['email'];
+
+
+    $errors = $formData['errors'];
+
+    if (empty($errors)) {
+        try {
+            $hashPassword = password_hash($formData['password'], PASSWORD_DEFAULT);
+
+            $pdo = Database::connect();
+            $stmt = $pdo->prepare('INSERT INTO users (name, email, password) VALUES (:name ,:email, :password)');
+
+            $stmt->execute([
+                ':name' => $name,
+                ':email' => $email,
+                ':password' => $hashPassword,
+            ]);
+
+            header('Location: index.php');
+            exit;
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            $errors[] = ERROR_MSG_SAVING_POST;
+        }
+    }
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -22,23 +65,35 @@
         <h2>Create an account</h2>
         <p class="page-description">Join the blog and share your ideas.</p>
 
-        <form class="form-box small-form">
+        <?php if (!empty($errors)): ?>
+            <ul class="errors">
+                <?php foreach ($errors as $error): ?>
+                    <li class="display-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+
+        <form method="POST" class="form-box small-form">
             <label for="name">Username</label>
-            <input id="name" type="text" placeholder="Your name">
+            <input id="name" name="name" maxlength="35" type="text" placeholder="Your name">
 
             <label for="email">Email address</label>
-            <input id="email" type="email" placeholder="example@email.com">
+            <input id="email" name="email" type="email" placeholder="example@email.com">
 
             <label for="password">Password</label>
-            <input id="password" type="password" placeholder="Your password">
+            <input id="password" name="password" type="password" placeholder="Your password">
 
-            <a class="ButtonClass" href="index.php">Create my account</a>
+            <label for="confirmationPass">Confirm Password</label>
+            <input id="confirmationPass" name="confirmationPass" type="password" placeholder="Your password">
+
+            <button type="submit" class="ButtonClass" href="index.php">Create my account</button>
         </form>
 
         <p>Already have an account? <a class="log" href="loginPage.php">Log in here.</a></p>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php'; echo $footerHTML; ?>
+    <?php include __DIR__ . '/components/footer.php';
+    echo $footerHTML; ?>
 </body>
 
 </html>

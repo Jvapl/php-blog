@@ -83,4 +83,36 @@ class Services
         $filePath = __DIR__ . '/../' . $imagePath;
         return is_file($filePath) && unlink($filePath);
     }
+
+    public function registerUser(array $data): array
+    {
+        $name = trim((string) ($data['name']) ?? '');
+        $email = trim((string) ($data['email']) ?? '');
+        $password = trim((string) ($data['password']) ?? '');
+        $confirmationPass = trim((string) ($data['confirmationPass']) ?? '');
+        $errors = [];
+
+        if ($name === '' || mb_strlen($name) >= 35) {
+            $errors[] = ERROR_MSG_REGISTER_NAME;
+        }
+
+        if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = ERROR_MSG_REGISTER_EMAIL;
+        }
+
+        if (mb_strlen($password) < 9) {
+            $errors[] = ERROR_MSG_REGISTER_PASSWORD;
+            
+        }
+
+        if ($password !== $confirmationPass) {
+            $errors[] = ERROR_MSG_REGISTER_PASSWORD_MATCH;
+        }
+        return [
+            'name' => $name,
+            'email' => $email,
+            'password' => $password,
+            'errors' => $errors
+        ];
+    }
 }

@@ -252,3 +252,13 @@ footer {
 .log {
     text-decoration: underline;
 }
+
+.display-error {
+    list-style: none;
+    background-color: #f53535;
+    color: #E9EEE6;
+    padding: 0.3rem 2rem;
+    margin-top: 4px;
+    font-weight: 600;
+    border-radius: 0.3rem;
+}

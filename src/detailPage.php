@@ -19,12 +19,14 @@ if ($post === false) {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?> - PHP Blog</title>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <nav class="nav-bar">
         <h1><a href="index.php">PHP Blog</a></h1>
@@ -45,11 +47,15 @@ if ($post === false) {
             <?php endif; ?>
             <p class="article-info">Published on <?= htmlspecialchars($post['created_at'], ENT_QUOTES, 'UTF-8') ?> by <?= htmlspecialchars($post['author'], ENT_QUOTES, 'UTF-8') ?></p>
             <h2><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?></h2>
-            <div class="article-text"><p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p></div>
-            <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
+            <div class="article-text">
+                <p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p>
+            </div>
+            <a class="ButtonClass" href="editionPage.php?id=<?= htmlspecialchars($post['image'], ENT_QUOTES, 'UTF-8') ?>">Edit this post</a>
         </article>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php'; echo $footerHTML; ?>
+    <?php include __DIR__ . '/components/footer.php';
+    echo $footerHTML; ?>
 </body>
+
 </html>

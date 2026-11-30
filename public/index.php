@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/database/Database.php';
-include '../src/constants.php';
+require_once __DIR__ . '/../src/constants.php';
 
 $pdo = Database::connect();
 
@@ -64,7 +64,7 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
                     <div class="post-image <?= $imageClass ?>">
 
                         <?php if (!empty($post['image'])): ?>
-                            <img src="<?= htmlspecialchars($post['image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>">
+                            <img src="<?= htmlspecialchars($post['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?>">
                         <?php else : ?>
                             <?= $index + 1 ?>
                         <?php endif; ?>
@@ -81,15 +81,16 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
                         <?= nl2br(htmlspecialchars($contentCharLess)); ?>
                         <?= $hasMore ? '...' : '' ?>
                     </p>
-                    <a href="editionPage.php?id=<?= urlencode($post['id']); ?>">Edit post →
+                    <a href="detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
+                    <a href="editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
                     </a>
                 </article>
             <?php endforeach; ?>
         </div>
     </main>
     <?php
-    include 'components/footer.php';
-    echo $footerHTML
+    include __DIR__ . '/../src/components/footer.php';
+    echo $footerHTML;
     ?>
 </body>
 

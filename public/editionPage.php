@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../src/database/Database.php';
-require_once __DIR__ . '/../public/functions/functions.php';
+require_once __DIR__ . '/../public/Classes/services.php';
 include '../src/constants.php';
 
 $helpers = new Services();

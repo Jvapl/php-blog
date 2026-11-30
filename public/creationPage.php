@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/database/Database.php';
-require_once __DIR__ . '/../public/functions/functions.php';
+require_once __DIR__ . '/../public/Classes/services.php';
+
 include '../src/constants.php';
 $errors = [];
 $helpers = new Services();
@@ -12,11 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $content = trim((string) filter_input(INPUT_POST, 'content', FILTER_UNSAFE_RAW));
     $imageUp = null;
 
-    if ($title === '') {
+    if ($title === '' | mb_strlen($title) >= 60) {
         $errors[] = ERROR_MSG_TITLE;
     }
 
-    if ($content === '') {
+    if ($content === '' | mb_strlen($content) >= 1000) {
         $errors[] = ERROR_MSG_CONTENT;
     }
 

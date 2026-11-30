@@ -5,25 +5,23 @@ require_once __DIR__ . '/../public/Classes/services.php';
 include '../src/constants.php';
 $errors = [];
 $helpers = new Services();
+$title = '';
+$content = '';
 
 $userId = 1;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $title = trim((string) filter_input(INPUT_POST, 'title', FILTER_UNSAFE_RAW));
-    $content = trim((string) filter_input(INPUT_POST, 'content', FILTER_UNSAFE_RAW));
+    $formData = $helpers->postInfo($_POST);
+    $title = $formData['title'];
+    $content = $formData['content'];
+    $errors = $formData['errors'];
     $imageUp = null;
 
-    if ($title === '' | mb_strlen($title) >= 60) {
-        $errors[] = ERROR_MSG_TITLE;
+    if (empty($errors)) {
+        $result = $helpers->fileAdder($_FILES['image'] ?? null);
+        $errors = array_merge($errors, $result['errors']);
+        $imageUp = $result['image'];
     }
-
-    if ($content === '' | mb_strlen($content) >= 1000) {
-        $errors[] = ERROR_MSG_CONTENT;
-    }
-
-    $result = $helpers->fileAdder($_FILES['image'] ?? null);
-    $errors = array_merge($errors, $result['errors']);
-    $imageUp = $result['image'];
 
     if (empty($errors)) {
         $createdAt = new DateTime('now', new DateTimeZone('UTC'));
@@ -77,15 +75,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h2>Create a post</h2>
         <p class="page-description">Write down your idea and share it with readers.</p>
 
+        <?php if (!empty($errors)): ?>
+            <div class="form-errors" role="alert">
+                <p>Please fix the following errors:</p>
+                <ul>
+                    <?php foreach ($errors as $error): ?>
+                        <li><?= htmlspecialchars($error) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+
         <form class="form-box" method="POST" action="creationPage.php" enctype="multipart/form-data">
             <label for="title">Title</label>
-            <input id="title" name="title" type="text" placeholder="Post title" required>
+            <input id="title" name="title" type="text" placeholder="Post title" maxlength="60" value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>" required>
 
             <label for="image">Image (optional)</label>
             <input id="image" name="image" type="file" accept="image/*">
 
             <label for="content">Content</label>
-            <textarea id="content" name="content" placeholder="Write your post here..." required></textarea>
+            <textarea id="content" name="content" placeholder="Write your post here..." maxlength="1000" required><?= htmlspecialchars($content, ENT_QUOTES, 'UTF-8') ?></textarea>
 
             <button class="ButtonClass" type="submit">Publish post</button>
         </form>

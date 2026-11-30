@@ -91,10 +91,16 @@ class Services
         $password = trim((string) ($data['password'] ?? ''));
         $confirmationPass = trim((string) ($data['confirmationPass'] ?? ''));
 
-        $pdo = Database::connect();
-        $stmt = $pdo->prepare('SELECT 1 FROM users WHERE email = :email LIMIT 1');
-        $stmt->execute([':email' => $email]);
-        $emailExists = $stmt->fetchColumn() !== false;
+        try {
+            $pdo = Database::connect();
+            $stmt = $pdo->prepare('SELECT 1 FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $emailExists = $stmt->fetchColumn() !== false;
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            $errors[] = ERROR_MSG_GET_DATA;
+        }
+
 
         $errors = [];
 

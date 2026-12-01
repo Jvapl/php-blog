@@ -14,6 +14,11 @@ $helpers = new Services();
 $title = '';
 $content = '';
 
+if (isset($_SESSION['user_id'])) {
+    header("Location: loginPage.php");
+    exit;
+}
+
 $userId = $_SESSION['user_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

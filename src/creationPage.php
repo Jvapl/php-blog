@@ -10,7 +10,7 @@ $helpers = new Services();
 $title = '';
 $content = '';
 
-$userId = 1;
+$userId = $_SESSION['user_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formData = $helpers->postInfo($_POST);

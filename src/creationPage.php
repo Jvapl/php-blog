@@ -81,14 +81,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p class="page-description">Write down your idea and share it with readers.</p>
 
         <?php if (!empty($errors)): ?>
-            <div class="form-errors" role="alert">
-                <p>Please fix the following errors:</p>
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= htmlspecialchars($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
+            <ul class="errors" role="alert">
+                <?php foreach ($errors as $error): ?>
+                    <li class="display-error"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
+                <?php endforeach; ?>
+            </ul>
         <?php endif; ?>
 
         <form class="form-box" method="POST" action="creationPage.php" enctype="multipart/form-data">

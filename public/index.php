@@ -2,6 +2,8 @@
 require_once __DIR__ . '/../src/database/Database.php';
 require_once __DIR__ . '/../src/constants.php';
 
+session_start();
+
 $pdo = Database::connect();
 
 $errors = [];
@@ -34,15 +36,17 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
         <h1><a href="index.php">PHP Blog</a></h1>
         <div class="nav-components">
             <a class="navButtonClass" href="index.php">Home</a>
-            <a class="navButtonClass" href="loginPage.php">Log in</a>
-            <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php if (!isset($_SESSION['user_id'])): ?>
+                <a class="navButtonClass" href="loginPage.php">Log in</a>
+                <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php endif; ?>
         </div>
     </nav>
 
     <div class="HomePageDescription pagePadding">
         <span>
             <h2>Welcome to PHP Blog</h2>
-            <p class="secondary-text">Ideas to read<br>and share.</p>
+            <p class="secondary-text">Ideas to read and share.</p>
         </span>
         <a href="creationPage.php" class="ButtonClass">Write a post</a>
     </div>

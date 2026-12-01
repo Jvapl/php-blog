@@ -131,4 +131,28 @@ class Services
             'errors' => $errors
         ];
     }
+
+    public function loginUser(array $data): array
+    {
+        $email = trim((string) ($data['email'] ?? ''));
+        $password = trim((string) ($data['password'] ?? ''));
+        $errors = [];
+        $user = false;
+
+        if ($password !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $pdo = Database::connect();
+            $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        }
+
+        if ($user === false || !password_verify($password, $user['password'])) {
+            $errors[] = 'Email or password is incorrect';
+        }
+        return [
+            'id' => $user['id'] ?? null,
+            'name' => $user['name'] ?? '',
+            'errors' => $errors,
+        ];
+    }
 }

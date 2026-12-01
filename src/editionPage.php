@@ -3,6 +3,8 @@ require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
 
+session_start();
+
 $helpers = new Services();
 $errors = [];
 $postId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);

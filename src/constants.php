@@ -17,3 +17,5 @@ const ERROR_MSG_REGISTER_EMAIL = "Email is missing or not a valid email";
 const ERROR_MSG_REGISTER_PASSWORD = "Password missing or not a valid passord";
 const ERROR_MSG_REGISTER_PASSWORD_MATCH = "Password confirmation error";
 const ERROR_MSG_REGISTER_EMAIL_EXITS = "This email is already in use";
+
+const ERROR_MSG_LOGIN = "Couln't login";

@@ -3,6 +3,8 @@ require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 
 require_once __DIR__ . '/constants.php';
+
+session_start();
 $errors = [];
 $helpers = new Services();
 $title = '';
@@ -65,7 +67,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1><a href="index.php">PHP Blog</a></h1>
         <div class="nav-components">
             <a class="navButtonClass" href="index.php">Home</a>
-            <a class="navButtonClass" href="loginPage.php">Log in</a>
+            <?php if (!isset($_SESSION['user_id'])): ?>
+                <a class="navButtonClass" href="loginPage.php">Log in</a>
+                <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php endif; ?>
             <a class="ButtonClass" href="creationPage.php">Write a post</a>
         </div>
     </nav>

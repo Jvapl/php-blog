@@ -9,6 +9,8 @@ $name = '';
 $email = '';
 $password = '';
 
+session_start();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formData = $helpers->registerUser($_POST);
     $name = $formData['name'];
@@ -29,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':email' => $email,
                 ':password' => $hashPassword,
             ]);
-
+            $_SESSION['flash_success'] = 'Account was successfully created.';
             header('Location: loginPage.php');
             exit;
         } catch (Exception $e) {
@@ -56,8 +58,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1><a href="index.php">PHP Blog</a></h1>
         <div class="nav-components">
             <a class="navButtonClass" href="index.php">Home</a>
-            <a class="navButtonClass" href="loginPage.php">Log in</a>
-            <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php if (!isset($_SESSION['user_id'])): ?>
+                <a class="navButtonClass" href="loginPage.php">Log in</a>
+                <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php endif; ?>
         </div>
     </nav>
 
@@ -89,7 +93,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <button type="submit" class="ButtonClass" href="index.php">Create my account</button>
         </form>
 
-        <p>Already have an account? <a class="log" href="loginPage.php">Log in here.</a></p>
+        <?php if (!isset($_SESSION['user_id'])): ?>
+            <p>Already have an account? <a class="log" href="loginPage.php">Log in here.</a></p>
+        <?php endif; ?>
     </main>
 
     <?php include __DIR__ . '/components/footer.php';

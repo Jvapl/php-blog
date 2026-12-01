@@ -147,7 +147,7 @@ class Services
         }
 
         if ($user === false || !password_verify($password, $user['password'])) {
-            $errors[] = 'Email or password is incorrect';
+            $errors[] = ERROR_MSG_PASSWORD_EMAIL_INCORRECT;
         }
         return [
             'id' => $user['id'] ?? null,

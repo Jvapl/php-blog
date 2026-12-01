@@ -4,6 +4,10 @@ require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
 
 session_start();
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
 $errors = [];
 $helpers = new Services();
 $email = '';
@@ -13,21 +17,28 @@ $successMessage = $_SESSION['flash_success'] ?? null;
 unset($_SESSION['flash_success']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    try {
-        $formData = $helpers->loginUser($_POST);
-        $errors = $formData['errors'];
-        if (empty($errors)) {
-            $_SESSION['user_id'] = $formData['id'];
-            $_SESSION['user_name'] = $formData['name'];
-
-            header('Location: index.php');
-            exit;
+    $csrf = $_POST['csrf'] ?? null;
+    $sessionCSRF = $_SESSION['csrf'] ?? '';
+    if ($csrf !== $sessionCSRF) {
+        $errors[] = ERROR_MSG_CSRF;
+    } else {
+        try {
+            $formData = $helpers->loginUser($_POST);
+            $errors = $formData['errors'];
+            if (empty($errors)) {
+                $_SESSION['user_id'] = $formData['id'];
+                $_SESSION['user_name'] = $formData['name'];
+    
+                header('Location: index.php');
+                exit;
+            }
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            $errors[] = ERROR_MSG_UNABLE_LOGIN;
         }
-    } catch (Exception $e) {
-        error_log($e->getMessage());
-        $errors[] = 'Unable to log in right now. Please try again.';
     }
-}
+    }
+
 
 ?>
 
@@ -74,6 +85,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <label for="password">Password</label>
             <input id="password" name="password" type="password" placeholder="Your password">
+
+            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
 
             <button type="submit" class="ButtonClass" href="index.php">Log in</button>
         </form>

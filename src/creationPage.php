@@ -5,6 +5,10 @@ require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
 
 session_start();
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
 $errors = [];
 $helpers = new Services();
 $title = '';
@@ -13,39 +17,45 @@ $content = '';
 $userId = $_SESSION['user_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $formData = $helpers->postInfo($_POST);
-    $title = $formData['title'];
-    $content = $formData['content'];
-    $errors = $formData['errors'];
-    $imageUp = null;
+    $csrf = $_POST['csrf'] ?? '';
 
-    if (empty($errors)) {
-        $result = $helpers->fileAdder($_FILES['image'] ?? null);
-        $errors = array_merge($errors, $result['errors']);
-        $imageUp = $result['image'];
-    }
+    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'] ?? '', $csrf)) {
+        $errors[] = ERROR_MSG_CSRF;
+    } else {
+        $formData = $helpers->postInfo($_POST);
+        $title = $formData['title'];
+        $content = $formData['content'];
+        $errors = $formData['errors'];
+        $imageUp = null;
 
-    if (empty($errors)) {
-        $createdAt = new DateTime('now', new DateTimeZone('UTC'));
-        $dateCreated = $createdAt->format('Y-m-d H:i:s');
+        if (empty($errors)) {
+            $result = $helpers->fileAdder($_FILES['image'] ?? null);
+            $errors = array_merge($errors, $result['errors']);
+            $imageUp = $result['image'];
+        }
 
-        try {
-            $pdo = Database::connect();
-            $stmt = $pdo->prepare('INSERT INTO posts (user_id, title, image, content, created_at) VALUES (:user_id ,:title, :image, :content, :created_at)');
+        if (empty($errors)) {
+            $createdAt = new DateTime('now', new DateTimeZone('UTC'));
+            $dateCreated = $createdAt->format('Y-m-d H:i:s');
 
-            $stmt->execute([
-                ':user_id' => $userId,
-                ':title' => $title,
-                ':image' => $imageUp,
-                ':content' => $content,
-                ':created_at' => $dateCreated,
-            ]);
+            try {
+                $pdo = Database::connect();
+                $stmt = $pdo->prepare('INSERT INTO posts (user_id, title, image, content, created_at) VALUES (:user_id ,:title, :image, :content, :created_at)');
 
-            header('Location: detailPage.php?id=' . urlencode((string) $pdo->lastInsertId()));
-            exit;
-        } catch (Exception $e) {
-            error_log($e->getMessage());
-            $errors[] = ERROR_MSG_SAVING_POST;
+                $stmt->execute([
+                    ':user_id' => $userId,
+                    ':title' => $title,
+                    ':image' => $imageUp,
+                    ':content' => $content,
+                    ':created_at' => $dateCreated,
+                ]);
+
+                header('Location: detailPage.php?id=' . urlencode((string) $pdo->lastInsertId()));
+                exit;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                $errors[] = ERROR_MSG_SAVING_POST;
+            }
         }
     }
 }
@@ -89,6 +99,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form class="form-box" method="POST" action="creationPage.php" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" placeholder="Post title" maxlength="60" value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>" required>
 

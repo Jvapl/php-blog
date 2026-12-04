@@ -137,18 +137,18 @@ class Services
         $email = trim((string) ($data['email'] ?? ''));
         $password = trim((string) ($data['password'] ?? ''));
         $errors = [];
-        $user = false;
+        $pdo = Database::connect();
+        $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = :email LIMIT 1');
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($password !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $pdo = Database::connect();
-            $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = :email LIMIT 1');
-            $stmt->execute([':email' => $email]);
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
-        }
+        $hash = $user !== false ? $user['password'] : PASSWORD_HASH;
+        $passwordIsValid = password_verify($password, $hash);
 
-        if ($user === false || !password_verify($password, $user['password'])) {
+        if ($user === false || !$passwordIsValid) {
             $errors[] = ERROR_MSG_PASSWORD_EMAIL_INCORRECT;
         }
+
         return [
             'id' => $user['id'] ?? null,
             'name' => $user['name'] ?? '',

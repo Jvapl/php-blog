@@ -4,9 +4,9 @@ require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
 
 session_start();
-if (empty($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
-}
+require_once __DIR__ . '/csrf.php';
+$csrfToken = csrfToken();
+
 
 $errors = [];
 $helpers = new Services();
@@ -18,8 +18,7 @@ unset($_SESSION['flash_success']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf'] ?? null;
-    $sessionCSRF = $_SESSION['csrf'] ?? '';
-    if ($csrf !== $sessionCSRF) {
+    if (!isValidCsrfToken($csrf)) {
         $errors[] = ERROR_MSG_CSRF;
         
     } else {
@@ -87,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label for="password">Password</label>
             <input id="password" name="password" type="password" placeholder="Your password">
 
-            <input type="hidden" name="csrf" value="<?= $_SESSION['csrf'] ?>">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
             <button type="submit" class="ButtonClass" href="index.php">Log in</button>
         </form>

@@ -10,6 +10,8 @@ $email = '';
 $password = '';
 
 session_start();
+require_once __DIR__ . '/csrf.php';
+$csrfToken = csrfToken();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $formData = $helpers->registerUser($_POST);
@@ -18,25 +20,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
     $errors = $formData['errors'];
+    $csrf = $_POST['csrf'] ?? null;
+    if (!isValidCsrfToken($csrf)) {
+        $errors[] = ERROR_MSG_CSRF;
+    } else {
+        if (empty($errors)) {
+            try {
+                $hashPassword = password_hash($formData['password'], PASSWORD_DEFAULT);
 
-    if (empty($errors)) {
-        try {
-            $hashPassword = password_hash($formData['password'], PASSWORD_DEFAULT);
+                $pdo = Database::connect();
+                $stmt = $pdo->prepare('INSERT INTO users (name, email, password) VALUES (:name ,:email, :password)');
 
-            $pdo = Database::connect();
-            $stmt = $pdo->prepare('INSERT INTO users (name, email, password) VALUES (:name ,:email, :password)');
-
-            $stmt->execute([
-                ':name' => $name,
-                ':email' => $email,
-                ':password' => $hashPassword,
-            ]);
-            $_SESSION['flash_success'] = 'Account was successfully created.';
-            header('Location: loginPage.php');
-            exit;
-        } catch (Exception $e) {
-            error_log($e->getMessage());
-            $errors[] = ERROR_MSG_SAVING_POST;
+                $stmt->execute([
+                    ':name' => $name,
+                    ':email' => $email,
+                    ':password' => $hashPassword,
+                ]);
+                $_SESSION['flash_success'] = 'Account was successfully created.';
+                header('Location: loginPage.php');
+                exit;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                $errors[] = ERROR_MSG_SAVING_POST;
+            }
         }
     }
 }
@@ -89,6 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <label for="confirmationPass">Confirm Password</label>
             <input id="confirmationPass" name="confirmationPass" type="password" placeholder="Your password">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
             <button type="submit" class="ButtonClass" href="index.php">Create my account</button>
         </form>

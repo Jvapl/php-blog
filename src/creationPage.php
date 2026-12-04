@@ -5,9 +5,8 @@ require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
 
 session_start();
-if (empty($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
-}
+require_once __DIR__ . '/csrf.php';
+$csrfToken = csrfToken();
 
 $errors = [];
 $helpers = new Services();
@@ -24,7 +23,7 @@ $userId = $_SESSION['user_id'];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf'] ?? '';
 
-    if (!is_string($csrf) || !hash_equals($_SESSION['csrf'] ?? '', $csrf)) {
+    if (!isValidCsrfToken($csrf)) {
         $errors[] = ERROR_MSG_CSRF;
     } else {
         $formData = $helpers->postInfo($_POST);
@@ -104,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form class="form-box" method="POST" action="creationPage.php" enctype="multipart/form-data">
-            <input type="hidden" name="csrf" value="<?= htmlspecialchars($_SESSION['csrf'], ENT_QUOTES, 'UTF-8') ?>">
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <label for="title">Title</label>
             <input id="title" name="title" type="text" placeholder="Post title" maxlength="60" value="<?= htmlspecialchars($title, ENT_QUOTES, 'UTF-8') ?>" required>
 

@@ -209,6 +209,7 @@ footer {
     margin-top: 25px;
     padding: 30px;
     background-color: #FFFFFF;
+    width: 100%;
 }
 
 .article-cover {
@@ -261,4 +262,20 @@ footer {
     margin-top: 4px;
     font-weight: 600;
     border-radius: 0.3rem;
+}
+
+.success-message {
+    background-color: #74bd6f;
+    color: #E9EEE6;
+    border: #E9EEE6;
+    border-radius: 0.3rem;
+    padding: 0.3rem 2rem;
+    animation: hide-message 1.3s ease 0.5s forwards;
+}
+
+@keyframes hide-message {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
 }

@@ -2,6 +2,10 @@
 require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
+require_once __DIR__ . '/session.php';
+
+require_once __DIR__ . '/csrf.php';
+$csrfToken = csrfToken();
 
 $helpers = new Services();
 $errors = [];
@@ -25,38 +29,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     $errors = array_merge($errors, $formData['errors']);
     $imageUp = $post['image'];
 
+    $csrf = $_POST['csrf'] ?? null;
+    if (!isValidCsrfToken($csrf)) {
+        $errors[] = ERROR_MSG_CSRF;
+    } else {
+        if (empty($errors)) {
+            $hasUpload = $helpers->fileAdder($_FILES['image'] ?? null);
+            $errors = array_merge($errors, $hasUpload['errors']);
 
-    if (empty($errors)) {
-        $hasUpload = $helpers->fileAdder($_FILES['image'] ?? null);
-        $errors = array_merge($errors, $hasUpload['errors']);
-
-        if ($hasUpload['image'] !== null) {
-            $imageUp = $hasUpload['image'];
-        }
-    }
-
-    if (empty($errors)) {
-
-        try {
-            $pdo = Database::connect();
-            $stmt = $pdo->prepare('UPDATE posts SET title = :title, content = :content, image = :image WHERE id = :id');
-
-            $stmt->execute([
-                ':title' => $formData['title'],
-                ':image' => $imageUp,
-                ':content' => $formData['content'],
-                ':id' => $postId
-            ]);
-
-            if (!empty($post['image']) && $imageUp !== $post['image']) {
-                $helpers->removeFile($post['image']);
+            if ($hasUpload['image'] !== null) {
+                $imageUp = $hasUpload['image'];
             }
+        }
 
-            header('Location: index.php');
-            exit;
-        } catch (Exception $e) {
-            error_log($e->getMessage());
-            $errors[] = ERROR_MSG_SAVING_POST;
+        if (empty($errors)) {
+
+            try {
+                $pdo = Database::connect();
+                $stmt = $pdo->prepare('UPDATE posts SET title = :title, content = :content, image = :image WHERE id = :id');
+
+                $stmt->execute([
+                    ':title' => $formData['title'],
+                    ':image' => $imageUp,
+                    ':content' => $formData['content'],
+                    ':id' => $postId
+                ]);
+
+                if (!empty($post['image']) && $imageUp !== $post['image']) {
+                    $helpers->removeFile($post['image']);
+                }
+
+                header('Location: ../index.php');
+                exit;
+            } catch (Exception $e) {
+                error_log($e->getMessage());
+                $errors[] = ERROR_MSG_SAVING_POST;
+            }
         }
     }
 }
@@ -71,14 +79,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit a post - PHP Blog</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
     <nav class="nav-bar">
-        <h1><a href="index.php">PHP Blog</a></h1>
+        <h1><a href="../index.php">PHP Blog</a></h1>
         <div class="nav-components">
-            <a class="navButtonClass" href="index.php">Home</a>
+            <a class="navButtonClass" href="../index.php">Home</a>
             <a class="navButtonClass" href="detailPage.php?id=<?= urlencode((string) $postId) ?>">My post</a>
             <a class="ButtonClass" href="creationPage.php">Write a post</a>
         </div>
@@ -98,12 +106,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
 
             <label for="content">Content</label>
             <textarea id="content" name="content"><?= htmlspecialchars($post['content']) ?></textarea>
+            <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
             <button class="ButtonClass" type="submit">Save changes</button>
         </form>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php';
+    <?php $publicPathPrefix = '../';
+    include __DIR__ . '/components/footer.php';
     echo $footerHTML; ?>
 </body>
 

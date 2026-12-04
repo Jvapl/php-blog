@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/database/Database.php';
+require_once __DIR__ . '/session.php';
 
-session_start();
 
 $postId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 if (!$postId) {

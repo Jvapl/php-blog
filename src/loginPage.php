@@ -2,8 +2,8 @@
 require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
+require_once __DIR__ . '/session.php';
 
-session_start();
 require_once __DIR__ . '/csrf.php';
 $csrfToken = csrfToken();
 
@@ -20,15 +20,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf'] ?? null;
     if (!isValidCsrfToken($csrf)) {
         $errors[] = ERROR_MSG_CSRF;
-        
     } else {
         try {
             $formData = $helpers->loginUser($_POST);
             $errors = $formData['errors'];
+
             if (empty($errors)) {
+                session_regenerate_id(true);
                 $_SESSION['user_id'] = $formData['id'];
                 $_SESSION['user_name'] = $formData['name'];
-    
                 header('Location: ../index.php');
                 exit;
             }
@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors[] = ERROR_MSG_UNABLE_LOGIN;
         }
     }
-    }
+}
 
 
 ?>

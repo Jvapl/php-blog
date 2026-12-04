@@ -2,8 +2,8 @@
 require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
+require_once __DIR__ . '/session.php';
 
-session_start();
 require_once __DIR__ . '/csrf.php';
 $csrfToken = csrfToken();
 

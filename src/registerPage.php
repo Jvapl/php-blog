@@ -2,6 +2,8 @@
 require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/../public/Classes/services.php';
 require_once __DIR__ . '/constants.php';
+require_once __DIR__ . '/csrf.php';
+require_once __DIR__ . '/session.php';
 
 $errors = [];
 $helpers = new Services();
@@ -9,8 +11,6 @@ $name = '';
 $email = '';
 $password = '';
 
-session_start();
-require_once __DIR__ . '/csrf.php';
 $csrfToken = csrfToken();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

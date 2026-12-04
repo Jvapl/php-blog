@@ -1,8 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/database/Database.php';
 require_once __DIR__ . '/../src/constants.php';
-
-session_start();
+require_once __DIR__ . '/session.php';
 
 $pdo = Database::connect();
 

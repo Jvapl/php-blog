@@ -37,8 +37,8 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
         <div class="nav-components">
             <a class="navButtonClass" href="index.php">Home</a>
             <?php if (!isset($_SESSION['user_id'])): ?>
-                <a class="navButtonClass" href="loginPage.php">Log in</a>
-                <a class="ButtonClass" href="registerPage.php">Create account</a>
+                <a class="navButtonClass" href="routes/loginPage.php">Log in</a>
+                <a class="ButtonClass" href="routes/registerPage.php">Create account</a>
             <?php endif; ?>
         </div>
     </nav>
@@ -48,7 +48,7 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
             <h2>Welcome to PHP Blog</h2>
             <p class="secondary-text">Ideas to read and share.</p>
         </span>
-        <a href="creationPage.php" class="ButtonClass">Write a post</a>
+        <a href="routes/creationPage.php" class="ButtonClass">Write a post</a>
     </div>
 
     <main class="home-content">
@@ -85,8 +85,8 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
                         <?= nl2br(htmlspecialchars($contentCharLess)); ?>
                         <?= $hasMore ? '...' : '' ?>
                     </p>
-                    <a href="detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
-                    <a href="editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
+                    <a href="routes/detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
+                    <a href="routes/editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
                     </a>
                 </article>
             <?php endforeach; ?>

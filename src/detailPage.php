@@ -26,14 +26,14 @@ if ($post === false) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?> - PHP Blog</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
     <nav class="nav-bar">
-        <h1><a href="index.php">PHP Blog</a></h1>
+        <h1><a href="../index.php">PHP Blog</a></h1>
         <div class="nav-components">
-            <a class="navButtonClass" href="index.php">Home</a>
+            <a class="navButtonClass" href="../index.php">Home</a>
             <?php if (!isset($_SESSION['user_id'])): ?>
                 <a class="navButtonClass" href="loginPage.php">Log in</a>
                 <a class="ButtonClass" href="registerPage.php">Create account</a>
@@ -43,10 +43,10 @@ if ($post === false) {
     </nav>
 
     <main class="page-content">
-        <a href="index.php">← Back to home</a>
+        <a href="../index.php">← Back to home</a>
         <article class="article-box">
             <?php if (!empty($post['image'])): ?>
-                <div class="article-cover"><img src="uploads/<?= urlencode(basename($post['image'])) ?>" alt="<?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?>"></div>
+                <div class="article-cover"><img src="../uploads/<?= urlencode(basename($post['image'])) ?>" alt="<?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?>"></div>
             <?php else: ?>
                 <div class="article-cover">PHP Blog</div>
             <?php endif; ?>
@@ -59,7 +59,8 @@ if ($post === false) {
         </article>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php';
+    <?php $publicPathPrefix = '../';
+    include __DIR__ . '/components/footer.php';
     echo $footerHTML; ?>
 </body>
 

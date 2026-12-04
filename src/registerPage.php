@@ -50,14 +50,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign up - PHP Blog</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
     <nav class="nav-bar">
-        <h1><a href="index.php">PHP Blog</a></h1>
+        <h1><a href="../index.php">PHP Blog</a></h1>
         <div class="nav-components">
-            <a class="navButtonClass" href="index.php">Home</a>
+            <a class="navButtonClass" href="../index.php">Home</a>
             <?php if (!isset($_SESSION['user_id'])): ?>
                 <a class="navButtonClass" href="loginPage.php">Log in</a>
                 <a class="ButtonClass" href="registerPage.php">Create account</a>
@@ -98,7 +98,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php';
+    <?php $publicPathPrefix = '../';
+    include __DIR__ . '/components/footer.php';
     echo $footerHTML; ?>
 </body>
 

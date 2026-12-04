@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
                 $helpers->removeFile($post['image']);
             }
 
-            header('Location: index.php');
+            header('Location: ../index.php');
             exit;
         } catch (Exception $e) {
             error_log($e->getMessage());
@@ -73,14 +73,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit a post - PHP Blog</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body>
     <nav class="nav-bar">
-        <h1><a href="index.php">PHP Blog</a></h1>
+        <h1><a href="../index.php">PHP Blog</a></h1>
         <div class="nav-components">
-            <a class="navButtonClass" href="index.php">Home</a>
+            <a class="navButtonClass" href="../index.php">Home</a>
             <a class="navButtonClass" href="detailPage.php?id=<?= urlencode((string) $postId) ?>">My post</a>
             <a class="ButtonClass" href="creationPage.php">Write a post</a>
         </div>
@@ -105,7 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
         </form>
     </main>
 
-    <?php include __DIR__ . '/components/footer.php';
+    <?php $publicPathPrefix = '../';
+    include __DIR__ . '/components/footer.php';
     echo $footerHTML; ?>
 </body>
 

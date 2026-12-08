@@ -12,7 +12,7 @@ if (!$postId) {
 $pdo = Database::connect();
 $stmt = $pdo->prepare('SELECT posts.id, posts.title, posts.image, posts.content, posts.created_at, users.name AS author FROM posts JOIN users ON posts.user_id = users.id WHERE posts.id = :id');
 $stmt->execute([':id' => $postId]);
-$post = $stmt->fetch(PDO::FETCH_ASSOC);
+$post = $stmt->fetch();
 
 if ($post === false) {
     http_response_code(404);

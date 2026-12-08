@@ -74,7 +74,7 @@ class Services
         $pdo = Database::connect();
         $stmt = $pdo->prepare('SELECT id, title, image, content FROM posts WHERE id = ?');
         $stmt->execute([$postId]);
-        $post = $stmt->fetch(PDO::FETCH_ASSOC);
+        $post = $stmt->fetch();
         return $post === false ? null : $post;
     }
 
@@ -142,7 +142,7 @@ class Services
             $pdo = Database::connect();
             $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = :email LIMIT 1');
             $stmt->execute([':email' => $email]);
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+            $user = $stmt->fetch();
         } catch (Exception $e) {
             error_log($e->getMessage());
             $errors[] = ERROR_MSG_GET_DATA;

@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/database/Database.php';
 require_once __DIR__ . '/../src/constants.php';
-require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/../src/session.php';
 
 $pdo = Database::connect();
 
@@ -10,7 +10,7 @@ $errors = [];
 try {
     $pdo = Database::connect();
     $stmt = $pdo->query('SELECT posts. *, users.name AS author FROM posts JOIN users ON posts.user_id = users.id ORDER BY posts.created_at DESC');
-    $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $posts = $stmt->fetchAll();
 } catch (Exception $e) {
     error_log($e->getMessage());
     $errors[] = ERROR_MSG_GET_DATA;

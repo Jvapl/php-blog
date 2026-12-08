@@ -165,4 +165,11 @@ class Services
             'errors' => $errors,
         ];
     }
+
+    public function flash(string $key): ?string
+    {
+        $message = $_SESSION[$key] ?? null;
+        unset($_SESSION[$key]);
+        return is_string($message) ? $message : null;
+    }
 }

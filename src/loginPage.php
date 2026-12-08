@@ -13,8 +13,7 @@ $helpers = new Services();
 $email = '';
 $password = '';
 
-$successMessage = $_SESSION['flash_success'] ?? null;
-unset($_SESSION['flash_success']);
+$successMessage = $helpers->flash('flash_success');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf'] ?? null;

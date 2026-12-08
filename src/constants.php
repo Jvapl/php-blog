@@ -22,4 +22,4 @@ const ERROR_MSG_LOGIN = "Couln't login";
 const ERROR_MSG_PASSWORD_EMAIL_INCORRECT = 'Email or password is incorrect';
 const ERROR_MSG_UNABLE_LOGIN = 'Unable to log in right now. Please try again.';
 const ERROR_MSG_CSRF = "CSRF Token isn't valid";
-const PASSWORD_HASH = '$2y$12$q7855tVz4OyhmyTRdkoXYOpULsI/aGpkqwGkPFTMEXswfuolUHpMG';
+const DUMMY_PASSWORD_HASH = '$2y$12$q7855tVz4OyhmyTRdkoXYOpULsI/aGpkqwGkPFTMEXswfuolUHpMG';

@@ -148,7 +148,7 @@ class Services
             $errors[] = ERROR_MSG_GET_DATA;
         }
 
-        $hash = $user !== false ? $user['password'] : PASSWORD_HASH;
+        $hash = $user !== false ? $user['password'] : DUMMY_PASSWORD_HASH;
         $passwordIsValid = password_verify($password, $hash);
 
         if ($user === false || !$passwordIsValid) {

@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!isValidCsrfToken($csrf)) {
         $errors[] = ERROR_MSG_CSRF;
+        exit;
     } else {
         $formData = $helpers->postInfo($_POST);
         $title = $formData['title'];

@@ -87,9 +87,10 @@ class Services
     public function registerUser(array $data): array
     {
         $name = trim((string) ($data['name'] ?? ''));
-        $email = trim((string) ($data['email'] ?? ''));
         $password = trim((string) ($data['password'] ?? ''));
         $confirmationPass = trim((string) ($data['confirmationPass'] ?? ''));
+        $rawEmail = is_string($data['email'] ?? null) ? trim($data['email']) : '';
+        $email = filter_var($rawEmail, FILTER_VALIDATE_EMAIL);
 
         try {
             $pdo = Database::connect();
@@ -101,8 +102,11 @@ class Services
             $errors[] = ERROR_MSG_GET_DATA;
         }
 
-
         $errors = [];
+
+        if ($email === false) {
+            $errors[] = "Invalid email format";
+        }
 
         if ($name === '' || mb_strlen($name) > 35) {
             $errors[] = ERROR_MSG_REGISTER_NAME;

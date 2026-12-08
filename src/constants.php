@@ -20,6 +20,7 @@ const ERROR_MSG_REGISTER_EMAIL_EXITS = "This email is already in use";
 
 const ERROR_MSG_LOGIN = "Couln't login";
 const ERROR_MSG_PASSWORD_EMAIL_INCORRECT = 'Email or password is incorrect';
+const ERROR_MSG_EMAIL_FORMAT = "Invalid email format";
 const ERROR_MSG_UNABLE_LOGIN = 'Unable to log in right now. Please try again.';
 const ERROR_MSG_CSRF = "CSRF Token isn't valid";
 const DUMMY_PASSWORD_HASH = '$2y$12$q7855tVz4OyhmyTRdkoXYOpULsI/aGpkqwGkPFTMEXswfuolUHpMG';

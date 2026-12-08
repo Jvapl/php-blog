@@ -74,7 +74,7 @@ class Services
         $pdo = Database::connect();
         $stmt = $pdo->prepare('SELECT id, title, image, content FROM posts WHERE id = ?');
         $stmt->execute([$postId]);
-        $post = $stmt->fetch(PDO::FETCH_ASSOC);
+        $post = $stmt->fetch();
         return $post === false ? null : $post;
     }
 
@@ -87,9 +87,10 @@ class Services
     public function registerUser(array $data): array
     {
         $name = trim((string) ($data['name'] ?? ''));
-        $email = trim((string) ($data['email'] ?? ''));
         $password = trim((string) ($data['password'] ?? ''));
         $confirmationPass = trim((string) ($data['confirmationPass'] ?? ''));
+        $rawEmail = is_string($data['email'] ?? null) ? trim($data['email']) : '';
+        $email = filter_var($rawEmail, FILTER_VALIDATE_EMAIL);
 
         try {
             $pdo = Database::connect();
@@ -101,8 +102,11 @@ class Services
             $errors[] = ERROR_MSG_GET_DATA;
         }
 
-
         $errors = [];
+
+        if ($email === false) {
+            $errors[] = "Invalid email format";
+        }
 
         if ($name === '' || mb_strlen($name) > 35) {
             $errors[] = ERROR_MSG_REGISTER_NAME;
@@ -130,5 +134,42 @@ class Services
             'password' => $password,
             'errors' => $errors
         ];
+    }
+
+    public function loginUser(array $data): array
+    {
+        $email = trim((string) ($data['email'] ?? ''));
+        $password = trim((string) ($data['password'] ?? ''));
+        $errors = [];
+
+        try {
+            $pdo = Database::connect();
+            $stmt = $pdo->prepare('SELECT id, name, password FROM users WHERE email = :email LIMIT 1');
+            $stmt->execute([':email' => $email]);
+            $user = $stmt->fetch();
+        } catch (Exception $e) {
+            error_log($e->getMessage());
+            $errors[] = ERROR_MSG_GET_DATA;
+        }
+
+        $hash = $user !== false ? $user['password'] : DUMMY_PASSWORD_HASH;
+        $passwordIsValid = password_verify($password, $hash);
+
+        if ($user === false || !$passwordIsValid) {
+            $errors[] = ERROR_MSG_PASSWORD_EMAIL_INCORRECT;
+        }
+
+        return [
+            'id' => $user['id'] ?? null,
+            'name' => $user['name'] ?? '',
+            'errors' => $errors,
+        ];
+    }
+
+    public function flash(string $key): ?string
+    {
+        $message = $_SESSION[$key] ?? null;
+        unset($_SESSION[$key]);
+        return is_string($message) ? $message : null;
     }
 }

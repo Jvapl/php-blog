@@ -173,12 +173,3 @@ class Services
         return is_string($message) ? $message : null;
     }
 }
-
-class security
-{
-    public function userIdProtection(int $data): mixed
-    {
-        $array = [$data];
-        return isset($array);
-    }
-}

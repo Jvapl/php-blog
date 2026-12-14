@@ -72,7 +72,7 @@ class Services
     public function editId(int $postId): array | null
     {
         $pdo = Database::connect();
-        $stmt = $pdo->prepare('SELECT id, title, image, content FROM posts WHERE id = ?');
+        $stmt = $pdo->prepare('SELECT id, title, image, content, user_id FROM posts WHERE id = ?');
         $stmt->execute([$postId]);
         $post = $stmt->fetch();
         return $post === false ? null : $post;

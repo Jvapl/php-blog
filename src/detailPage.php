@@ -10,7 +10,7 @@ if (!$postId) {
 }
 
 $pdo = Database::connect();
-$stmt = $pdo->prepare('SELECT posts.id, posts.title, posts.image, posts.content, posts.created_at, users.name AS author FROM posts JOIN users ON posts.user_id = users.id WHERE posts.id = :id');
+$stmt = $pdo->prepare('SELECT posts.id,posts.user_id, posts.title, posts.image, posts.content, posts.created_at, users.name AS author FROM posts JOIN users ON posts.user_id = users.id WHERE posts.id = :id');
 $stmt->execute([':id' => $postId]);
 $post = $stmt->fetch();
 
@@ -38,7 +38,9 @@ if ($post === false) {
                 <a class="navButtonClass" href="loginPage.php">Log in</a>
                 <a class="ButtonClass" href="registerPage.php">Create account</a>
             <?php endif; ?>
-            <a class="ButtonClass" href="creationPage.php">Write a post</a>
+            <?php if (isset($_SESSION['user_id'])): ?>
+                <a class="ButtonClass" href="creationPage.php">Write a post</a>
+            <?php endif; ?>
         </div>
     </nav>
 
@@ -55,13 +57,16 @@ if ($post === false) {
             <div class="article-text">
                 <p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p>
             </div>
-            <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
+
+            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] === $post['user_id']): ?>
+                <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
+            <?php endif; ?>
         </article>
     </main>
 
     <?php $publicPathPrefix = '../';
-    include __DIR__ . '/components/footer.php';
-    echo $footerHTML; ?>
+include __DIR__ . '/components/footer.php';
+echo $footerHTML; ?>
 </body>
 
 

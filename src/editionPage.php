@@ -12,9 +12,26 @@ $errors = [];
 $postId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $post = null;
 
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
+    header('Location: loginPage.php');
+    exit;
+}
+
 if ($postId === false || $postId === null) {
     http_response_code(400);
     exit('Invalid ID');
+}
+
+$post = $helpers->editId($postId);
+
+if ($post === null) {
+    http_response_code(404);
+    exit("Couldn't find Post");
+}
+
+if ($post['user_id'] !== $_SESSION['user_id']) {
+    http_response_code(403);
+    exit('You are not allowed to edit this post');
 }
 
 $post = $helpers->editId($postId);
@@ -43,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
         }
 
         if (empty($errors)) {
-
             try {
                 $pdo = Database::connect();
                 $stmt = $pdo->prepare('UPDATE posts SET title = :title, content = :content, image = :image WHERE id = :id');

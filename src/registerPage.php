@@ -106,8 +106,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 
     <?php $publicPathPrefix = '../';
-    include __DIR__ . '/components/footer.php';
-    echo $footerHTML; ?>
+include __DIR__ . '/components/footer.php';
+echo $footerHTML; ?>
 </body>
 
 </html>

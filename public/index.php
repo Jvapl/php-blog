@@ -47,7 +47,9 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
             <h2>Welcome to PHP Blog</h2>
             <p class="secondary-text">Ideas to read and share.</p>
         </span>
-        <a href="routes/creationPage.php" class="ButtonClass">Write a post</a>
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <a href="routes/creationPage.php" class="ButtonClass">Write a post</a>
+        <?php endif; ?>
     </div>
 
     <main class="home-content">
@@ -85,16 +87,18 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
                         <?= $hasMore ? '...' : '' ?>
                     </p>
                     <a href="routes/detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
-                    <a href="routes/editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
-                    </a>
+                    <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] === $post['user_id']): ?>
+                        <a href="routes/editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
+                        </a>
+                    <?php endif; ?>
                 </article>
             <?php endforeach; ?>
         </div>
     </main>
     <?php
     include __DIR__ . '/../src/components/footer.php';
-    echo $footerHTML;
-    ?>
+echo $footerHTML;
+?>
 </body>
 
 </html>

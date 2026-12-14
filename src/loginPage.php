@@ -28,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $formData['id'];
                 $_SESSION['user_name'] = $formData['name'];
+                $_SESSION['flash_success'] = 'You are now logged in.';
                 header('Location: ../index.php');
                 exit;
             }
@@ -95,8 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
     </main>
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php';
-echo $footerHTML; ?>
+include __DIR__ . '/components/footer.php'; ?>
 </body>
 
 </html>

@@ -12,7 +12,7 @@ $errors = [];
 $postId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $post = null;
 
-if (!isset($_SESSION['user_id'])) {
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
     header('Location: loginPage.php');
     exit;
 }
@@ -29,7 +29,7 @@ if ($post === null) {
     exit("Couldn't find Post");
 }
 
-if ((int) $post['user_id'] !== (int) $_SESSION['user_id']) {
+if ($post['user_id'] !== $_SESSION['user_id']) {
     http_response_code(403);
     exit('You are not allowed to edit this post');
 }
@@ -129,8 +129,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     </main>
 
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php';
-echo $footerHTML; ?>
+    include __DIR__ . '/components/footer.php';
+    echo $footerHTML; ?>
 </body>
 
 </html>

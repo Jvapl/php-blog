@@ -84,6 +84,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php if (!isset($_SESSION['user_id'])): ?>
                 <a class="navButtonClass" href="loginPage.php">Log in</a>
                 <a class="ButtonClass" href="registerPage.php">Create account</a>
+            <?php elseif (isset($_SESSION['user_id'])): ?>
+                <div id="logout-components">
+                    <form method="POST" action="/logout.php">
+                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                        <button type="submit" class="ButtonClass logout-button"><svg width="1.2rem" height="1.2rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M18 8L22 12M22 12L18 16M22 12H9M15 4.20404C13.7252 3.43827 12.2452 3 10.6667 3C5.8802 3 2 7.02944 2 12C2 16.9706 5.8802 21 10.6667 21C12.2452 21 13.7252 20.5617 15 19.796" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg> Logout</button>
+                    </form>
+                </div>
             <?php endif; ?>
             <a class="ButtonClass" href="creationPage.php">Write a post</a>
         </div>
@@ -118,8 +128,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php';
-echo $footerHTML; ?>
+    include __DIR__ . '/components/footer.php';
+    echo $footerHTML; ?>
 </body>
 
 </html>

@@ -271,7 +271,7 @@ footer {
     border: #E9EEE6;
     border-radius: 0.3rem;
     padding: 0.3rem 2rem;
-    animation: hide-message 1.3s ease 0.5s forwards;
+    animation: hide-message 1.3s ease 0.7s forwards;
 }
 
 .home-content .success-message {

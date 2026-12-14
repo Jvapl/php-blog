@@ -28,6 +28,8 @@ setcookie(session_name(), '', [
 ]);
 
 session_destroy();
+session_start();
+$_SESSION['flash_success'] = 'You are now logged out.';
 
 header("Location: ../index.php");
 exit;

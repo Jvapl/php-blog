@@ -13,6 +13,8 @@ $pdo = Database::connect();
 $stmt = $pdo->prepare('SELECT posts.id,posts.user_id, posts.title, posts.image, posts.content, posts.created_at, users.name AS author FROM posts JOIN users ON posts.user_id = users.id WHERE posts.id = :id');
 $stmt->execute([':id' => $postId]);
 $post = $stmt->fetch();
+$successMessage = $_SESSION['flash_success'] ?? null;
+unset($_SESSION['flash_success']);
 
 if ($post === false) {
     http_response_code(404);
@@ -45,7 +47,10 @@ if ($post === false) {
     </nav>
 
     <main class="page-content">
-        <a href="../index.php">← Back to home</a>
+        <?php if (is_string($successMessage)): ?>
+            <p class="success-message"><?= htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
+        <a href=" ../index.php">← Back to home</a>
         <article class="article-box">
             <?php if (!empty($post['image'])): ?>
                 <div class="article-cover"><img src="../uploads/<?= urlencode(basename($post['image'])) ?>" alt="<?= htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') ?>"></div>

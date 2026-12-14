@@ -11,6 +11,7 @@ $errors = [];
 $helpers = new Services();
 $title = '';
 $content = '';
+$successMessage = $helpers->flash('flash_success');
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: loginPage.php");
@@ -41,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
             $createdAt = new DateTime('now', new DateTimeZone('UTC'));
             $dateCreated = $createdAt->format('Y-m-d H:i:s');
-
             try {
                 $pdo = Database::connect();
                 $stmt = $pdo->prepare('INSERT INTO posts (user_id, title, image, content, created_at) VALUES (:user_id ,:title, :image, :content, :created_at)');
@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':created_at' => $dateCreated,
                 ]);
 
+                $_SESSION['flash_success'] = 'Post created successfully!';
                 header('Location: detailPage.php?id=' . urlencode((string) $pdo->lastInsertId()));
                 exit;
             } catch (Exception $e) {
@@ -100,6 +101,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </nav>
 
     <main class="page-content">
+        <?php if ($successMessage !== null) : ?>
+            <p class="success-message"><?= htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
         <a href="../index.php">← Back to home</a>
         <h2>Create a post</h2>
         <p class="page-description">Write down your idea and share it with readers.</p>

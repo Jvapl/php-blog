@@ -11,6 +11,7 @@ $helpers = new Services();
 $errors = [];
 $postId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $post = null;
+$successMessage = $helpers->flash('flash_success');
 
 if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
     header('Location: loginPage.php');
@@ -74,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
                 if (!empty($post['image']) && $imageUp !== $post['image']) {
                     $helpers->removeFile($post['image']);
                 }
-
+                $_SESSION['flash_success'] = 'Post edited successfully!';
                 header('Location: ../index.php');
                 exit;
             } catch (Exception $e) {
@@ -118,6 +119,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     </nav>
 
     <main class="page-content">
+        <?php if ($successMessage !== null) : ?>
+            <p class="success-message"><?= htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8') ?></p>
+        <?php endif; ?>
         <a href="detailPage.php?id=<?= urlencode((string) $postId) ?>">← Back to the post</a>
         <h2>Edit a post</h2>
         <p class="page-description">Example: you can edit the title and content of your post.</p>

@@ -23,4 +23,8 @@ const ERROR_MSG_PASSWORD_EMAIL_INCORRECT = 'Email or password is incorrect';
 const ERROR_MSG_EMAIL_FORMAT = "Invalid email format";
 const ERROR_MSG_UNABLE_LOGIN = 'Unable to log in right now. Please try again.';
 const ERROR_MSG_CSRF = "CSRF Token isn't valid";
+
 const DUMMY_PASSWORD_HASH = '$2y$12$q7855tVz4OyhmyTRdkoXYOpULsI/aGpkqwGkPFTMEXswfuolUHpMG';
+const MSG_LOGOUT = "You are now logged out.";
+const MSG_POST_EDITED = 'Post edited successfully!';
+const MSG_POST_CREATED = 'Post created successfully!';

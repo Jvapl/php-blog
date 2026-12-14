@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     ':created_at' => $dateCreated,
                 ]);
 
-                $_SESSION['flash_success'] = 'Post created successfully!';
+                $_SESSION['flash_success'] = MSG_POST_CREATED;
                 header('Location: detailPage.php?id=' . urlencode((string) $pdo->lastInsertId()));
                 exit;
             } catch (Exception $e) {
@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </main>
 
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php'; ?>
+    include __DIR__ . '/components/footer.php'; ?>
 </body>
 
 </html>

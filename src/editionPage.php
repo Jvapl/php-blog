@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
                 if (!empty($post['image']) && $imageUp !== $post['image']) {
                     $helpers->removeFile($post['image']);
                 }
-                $_SESSION['flash_success'] = 'Post edited successfully!';
+                $_SESSION['flash_success'] = MSG_POST_EDITED;
                 header('Location: ../index.php');
                 exit;
             } catch (Exception $e) {
@@ -142,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
     </main>
 
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php'; ?>
+    include __DIR__ . '/components/footer.php'; ?>
 </body>
 
 </html>

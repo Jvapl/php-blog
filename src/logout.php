@@ -3,6 +3,7 @@
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/csrf.php';
 require_once __DIR__ . '/constants.php';
+require_once __DIR__ . '/constants.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
@@ -30,7 +31,7 @@ setcookie(session_name(), '', [
 
 session_destroy();
 session_start();
-$_SESSION['flash_success'] = 'You are now logged out.';
+$_SESSION['flash_success'] = MSG_LOGOUT;
 
 header("Location: ../index.php");
 exit;

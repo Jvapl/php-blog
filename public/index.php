@@ -97,8 +97,8 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
     </main>
     <?php
     include __DIR__ . '/../src/components/footer.php';
-    echo $footerHTML;
-    ?>
+echo $footerHTML;
+?>
 </body>
 
 </html>

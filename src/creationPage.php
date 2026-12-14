@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <a class="ButtonClass" href="registerPage.php">Create account</a>
             <?php elseif (isset($_SESSION['user_id'])): ?>
                 <div id="logout-components">
-                    <form method="POST" action="/logout.php">
+                    <form method="POST" action="./logout.php">
                         <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                         <button type="submit" class="ButtonClass logout-button"><svg width="1.2rem" height="1.2rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path

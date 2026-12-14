@@ -105,9 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
         <div class="nav-components">
             <a class="navButtonClass" href="../index.php">Home</a>
             <a class="navButtonClass" href="detailPage.php?id=<?= urlencode((string) $postId) ?>">My post</a>
-            <a class="ButtonClass" href="creationPage.php">Write a post</a>
             <div id="logout-components">
-                <form method="POST" action="routes/logout.php">
+                <form method="POST" action="./logout.php">
                     <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <button type="submit" class="ButtonClass logout-button"><svg width="1.2rem" height="1.2rem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -115,6 +114,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
                         </svg> Logout</button>
                 </form>
             </div>
+            <a class="ButtonClass" href="creationPage.php">Write a post</a>
         </div>
     </nav>
 

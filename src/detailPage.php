@@ -82,7 +82,7 @@ if ($post === false) {
     </main>
 
     <?php $publicPathPrefix = '../';
-    include __DIR__ . '/components/footer.php'; ?>
+include __DIR__ . '/components/footer.php'; ?>
 </body>
 
 

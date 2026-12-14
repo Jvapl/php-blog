@@ -10,10 +10,6 @@ $csrfToken = csrfToken();
 $successMessage = $_SESSION['flash_success'] ?? null;
 unset($_SESSION['flash_success']);
 
-if (($_GET['logged_out'] ?? '') === '1') {
-    $successMessage = 'You are now logged out.';
-}
-
 $errors = [];
 
 try {
@@ -100,7 +96,7 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
 
                     <p class="article-info">
                         <?= htmlspecialchars($post['created_at']) ?> -
-                        <?= htmlspecialchars($post['author']) ?> .
+                        <?= htmlspecialchars($post['author']) ?>
                     </p>
 
                     <h3><?= htmlspecialchars($post['title']) ?></h3>
@@ -119,7 +115,6 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
     </main>
     <?php
     include __DIR__ . '/../src/components/footer.php';
-    echo $footerHTML;
     ?>
 </body>
 

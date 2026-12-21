@@ -3,8 +3,12 @@ require_once __DIR__ . '/../src/database/Database.php';
 require_once __DIR__ . '/../src/constants.php';
 require_once __DIR__ . '/../src/session.php';
 require_once __DIR__ . '/../src/csrf.php';
+require_once __DIR__ . '/Classes/services.php';
 
 $pdo = Database::connect();
+$helpers = new Services();
+
+$currentUser = $helpers->currentUser($pdo);
 
 $csrfToken = csrfToken();
 $successMessage = $_SESSION['flash_success'] ?? null;
@@ -104,18 +108,29 @@ $imageClasses = ['first-image', 'second-image', 'third-image'];
                         <?= nl2br(htmlspecialchars($contentCharLess)); ?>
                         <?= $hasMore ? '...' : '' ?>
                     </p>
-                    <a href="routes/detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
-                    <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] === $post['user_id']): ?>
-                        <a href="routes/editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
-                        </a>
-                    <?php endif; ?>
+                    <div class="post-buttons-container">
+                        <div>
+                            <a href="routes/detailPage.php?id=<?= urlencode((string) $post['id']); ?>">Read post →</a>
+                            <?php if ($helpers->canEditPost($post, $currentUser)): ?>
+                                <a href="routes/editionPage.php?id=<?= urlencode((string) $post['id']); ?>">Edit post →
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                        <?php if ($helpers->canDeletePost($post, $currentUser)): ?>
+                            <form class="deleteForm" action="routes/deletePage.php" method="POST">
+                                <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                                <input type="hidden" name="id" value="<?= $post['id'] ?>">
+                                <button type="submit" class="ButtonClass delete-button">Delete post</button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
                 </article>
             <?php endforeach; ?>
         </div>
     </main>
     <?php
     include __DIR__ . '/../src/components/footer.php';
-?>
+    ?>
 </body>
 
 </html>

@@ -18,6 +18,15 @@ class Database
 
         $pdo->exec($schema);
 
+        $columns = $pdo->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_COLUMN, 1);
+
+        if (!in_array('role', $columns, true)) {
+            $pdo->exec("
+        ALTER TABLE users
+        ADD COLUMN role TEXT NOT NULL DEFAULT 'user'
+        CHECK (role IN ('user', 'admin'))
+    ");
+        };
         return $pdo;
     }
 }

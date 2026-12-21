@@ -77,17 +77,19 @@ if ($post === false) {
             <div class="article-text">
                 <p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p>
             </div>
+            <div class="post-buttons-container">
+                <?php if ($helpers->canEditPost($post, $currentUser)): ?>
+                    <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
+                <?php endif; ?>
+                <?php if ($helpers->canDeletePost($post, $currentUser)): ?>
+                    <form method="POST" action="deletePage.php">
+                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="hidden" name="id" value="<?= $postId ?>">
+                        <button type="submit" class="ButtonClass delete-button">Delete this post</button>
+                    </form>
+                <?php endif; ?>
 
-            <?php if ($helpers->canEditPost($post, $currentUser)): ?>
-                <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
-            <?php endif; ?>
-            <?php if ($helpers->canDeletePost($post, $currentUser)): ?>
-                <form method="POST" action="deletePage.php">
-                    <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
-                    <input type="hidden" name="id" value="<?= $postId ?>">
-                    <button type="submit" class="ButtonClass delete-button">Delete this post</button>
-                </form>
-            <?php endif; ?>
+            </div>
         </article>
     </main>
 

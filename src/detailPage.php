@@ -2,6 +2,7 @@
 require_once __DIR__ . '/database/Database.php';
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/csrf.php';
+require_once __DIR__ . '/../public/Classes/services.php';
 
 $csrfToken = csrfToken();
 
@@ -12,6 +13,8 @@ if (!$postId) {
 }
 
 $pdo = Database::connect();
+$helpers = new Services();
+$currentUser = $helpers->currentUser($pdo);
 $stmt = $pdo->prepare('SELECT posts.id,posts.user_id, posts.title, posts.image, posts.content, posts.created_at, users.name AS author FROM posts JOIN users ON posts.user_id = users.id WHERE posts.id = :id');
 $stmt->execute([':id' => $postId]);
 $post = $stmt->fetch();
@@ -74,15 +77,24 @@ if ($post === false) {
             <div class="article-text">
                 <p><?= nl2br(htmlspecialchars($post['content'], ENT_QUOTES, 'UTF-8')) ?></p>
             </div>
+            <div class="post-buttons-container">
+                <?php if ($helpers->canEditPost($post, $currentUser)): ?>
+                    <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
+                <?php endif; ?>
+                <?php if ($helpers->canDeletePost($post, $currentUser)): ?>
+                    <form method="POST" action="deletePage.php">
+                        <input type="hidden" name="csrf" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                        <input type="hidden" name="id" value="<?= $postId ?>">
+                        <button type="submit" class="ButtonClass delete-button">Delete this post</button>
+                    </form>
+                <?php endif; ?>
 
-            <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] === $post['user_id']): ?>
-                <a class="ButtonClass" href="editionPage.php?id=<?= urlencode((string) $postId) ?>">Edit this post</a>
-            <?php endif; ?>
+            </div>
         </article>
     </main>
 
     <?php $publicPathPrefix = '../';
-include __DIR__ . '/components/footer.php'; ?>
+    include __DIR__ . '/components/footer.php'; ?>
 </body>
 
 

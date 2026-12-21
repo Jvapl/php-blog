@@ -303,6 +303,22 @@ footer {
     flex-shrink: 0;
 }
 
+.delete-button {
+    cursor: pointer;
+    transition: 0.3s;
+    border: none;
+}
+
+.delete-button:hover {
+    transition: 0.3s;
+    background-color: #f53535;
+}
+
+.post-buttons-container {
+    display: flex;
+    justify-content: space-between;
+}
+
 @keyframes hide-message {
     to {
         opacity: 0;

@@ -172,4 +172,36 @@ class Services
         unset($_SESSION[$key]);
         return is_string($message) ? $message : null;
     }
+
+    public function currentUser(PDO $pdo): ?array
+    {
+        $user = false;
+        if ($user === false) {
+            if (empty($_SESSION['user_id'])) {
+                $user = null;
+            } else {
+                $stmt = $pdo->prepare('SELECT id, name, role FROM users WHERE id = ?');
+                $stmt->execute([$_SESSION['user_id']]);
+                $user = $stmt->fetch() ?: null;
+            }
+        }
+        return $user;
+    }
+
+    public function canEditPost(array $post, ?array $user): bool
+    {
+        if (!$user) return false;
+        return $user['role'] === 'admin' || (int)$post['user_id'] === (int)$user['id'];
+    }
+
+    public function canDeletePost(array $post, ?array $user): bool
+    {
+        return $this->canEditPost($post, $user);
+    }
+
+    public function deletePost(PDO $pdo, int $postId): void
+    {
+        $stmt = $pdo->prepare('DELETE FROM posts WHERE id = :id');
+        $stmt->execute([':id' => $postId]);
+    }
 }

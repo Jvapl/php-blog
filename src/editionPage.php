@@ -30,16 +30,11 @@ if ($post === null) {
     exit("Couldn't find Post");
 }
 
-if ($post['user_id'] !== $_SESSION['user_id']) {
+$currentUser = $helpers->currentUser(Database::connect());
+
+if (!$helpers->canEditPost($post, $currentUser)) {
     http_response_code(403);
     exit('You are not allowed to edit this post');
-}
-
-$post = $helpers->editId($postId);
-
-if ($post === null) {
-    http_response_code(404);
-    exit("Couldn't find Post");
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $post !== null) {
